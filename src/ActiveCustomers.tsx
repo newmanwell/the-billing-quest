@@ -22,6 +22,7 @@ const ActiveCustomers = () => {
   const [showMoveToBilled, setShowMoveToBilled] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState<ActiveCustomer | null>(null);
+  const [searchTerm, setSearchTerm] = useState('');
 
   const fetchActiveCustomers = async () => {
     try {
@@ -42,10 +43,29 @@ const ActiveCustomers = () => {
     return <p>{error}</p>;
   }
 
+  const term = searchTerm.toLowerCase();
+  const filteredCustomers = customers.filter((customer) =>
+    [
+      customer.customer_name,
+      customer.location,
+      customer.description,
+      customer.wo_number,
+      customer.date_onsite,
+      customer.date_leave_site,
+    ].some((field) => field?.toLowerCase().includes(term))
+  );
+
   return (
     <>
       <h2>Active Customers</h2>
       <button onClick={() => setShowAddCustomer(true)}>Add New Customer</button>
+      <form onSubmit={(e) => e.preventDefault()}>
+        <input
+          placeholder="Search Customers"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </form>
       {showAddCustomer && (
         <AddActiveCustomer
           onClose={() => setShowAddCustomer(false)}
@@ -82,7 +102,7 @@ const ActiveCustomers = () => {
           </tr>
         </thead>
         <tbody>
-          {customers.map((customer) => (
+          {filteredCustomers.map((customer) => (
             <tr key={customer.id}>
               <td>{customer.customer_name}</td>
               <td>{customer.location}</td>
