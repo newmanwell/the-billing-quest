@@ -52,7 +52,7 @@ const MoveToBilled = ({ customer, onClose, onMoved }: MoveToBilledProps) => {
           </label>
           <div>
             <button type="submit">Submit</button>
-            <button type="button" onClick={onClose}>Close</button>
+            <button type="button" onClick={onClose}>Cancel</button>
           </div>
         </form>
       </div>
