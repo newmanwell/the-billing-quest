@@ -11,13 +11,13 @@ const client = require("./client.cjs");
 //   }
 // }
 
-const postActiveCustomers = async(customerName, location, description, dateOnsite, dateLeaveSite) => {
+const postActiveCustomers = async(customerName, location, description, dateOnsite, dateLeaveSite, woNumber) => {
   try {
     const result = await client.query(`
-        INSERT INTO active_customers (customer_name, location, description, date_onsite, date_leave_site)
-        VALUES ($1, $2, $3, $4, $5)
+        INSERT INTO active_customers (customer_name, location, description, date_onsite, date_leave_site, wo_number)
+        VALUES ($1, $2, $3, $4, $5, $6)
         RETURNING *
-      `, [customerName, location, description, dateOnsite, dateLeaveSite]);
+      `, [customerName, location, description, dateOnsite, dateLeaveSite, woNumber]);
     return result.rows[0];
   } catch(err) {
     console.log(err);
@@ -69,14 +69,14 @@ const moveActiveCustomerToBilled = async(id, dateBilled) => {
   }
 }
 
-const updateActiveCustomer = async(id, customerName, location, description, dateOnsite, dateLeaveSite) => {
+const updateActiveCustomer = async(id, customerName, location, description, dateOnsite, dateLeaveSite, woNumber) => {
   try {
     const result = await client.query(`
         UPDATE active_customers
-        SET customer_name = $1, location = $2, description = $3, date_onsite = $4, date_leave_site = $5
-        WHERE id = $6
+        SET customer_name = $1, location = $2, description = $3, date_onsite = $4, date_leave_site = $5, wo_number = $6
+        WHERE id = $7
         RETURNING *
-      `, [customerName, location, description, dateOnsite, dateLeaveSite, id]);
+      `, [customerName, location, description, dateOnsite, dateLeaveSite, woNumber, id]);
     return result.rows[0];
   } catch(err) {
     console.log(err);
