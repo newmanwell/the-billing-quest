@@ -61,6 +61,7 @@ const ActiveCustomers = () => {
       <button onClick={() => setShowAddCustomer(true)}>Add New Customer</button>
       <form onSubmit={(e) => e.preventDefault()}>
         <input
+          className="edit-input"
           placeholder="Search Customers"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}

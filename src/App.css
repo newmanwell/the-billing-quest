@@ -139,7 +139,8 @@ form {
 
 .edit-input {
   font-size: 16pt;
-  margin-bottom: 15px;
+  margin-top: 7px;
+  margin-bottom: 7px;
   padding: 10px;
   width: 400px;
   border-top: none;
