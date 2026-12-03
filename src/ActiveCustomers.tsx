@@ -75,6 +75,7 @@ const ActiveCustomers = () => {
             <th>Description</th>
             <th>Date Onsite</th>
             <th>Date Leave Site</th>
+            <th>WO #</th>
             <th>To Do</th>
             <th>Action</th>
           </tr>
@@ -87,6 +88,7 @@ const ActiveCustomers = () => {
               <td>{customer.description}</td>
               <td>{customer.date_onsite}</td>
               <td>{customer.date_leave_site}</td>
+              <td></td>
               <td>{customer.completed_todos}/{customer.total_todos}</td>
               <td><button onClick={() => { setSelectedCustomer(customer); setShowMoveToBilled(true); }}>Billed</button>
                   <button onClick={() => { setSelectedCustomer(customer); setShowEdit(true); }}>Edit/Show To Do List</button>
