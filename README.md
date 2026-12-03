@@ -15,8 +15,9 @@ I'm pretty excited to build an app that will be used in a real work enviroment!
 
 ## To Run Locally
 1. Install dependencies: npm install
-2. In PSQL: CREATE DATABASE billingquest; (Optional: set DATABASE_URL if your Postgres isn't on the default localhost:5432 with no auth)
-3. To seed tables and inital test customer rows: node db/seed.cjs
-4. To run migrations (adds columns/tables not covered by the seed script, e.g. the to-do list): npm run migrate up
-5. To start server: node server.cjs or nodemon server.cjs
-6. To start frontend dev environment: npm run dev
+2. (Optional, if using an AI coding agent) Install project skills: npx skills install
+3. In PSQL: CREATE DATABASE billingquest; (Optional: set DATABASE_URL if your Postgres isn't on the default localhost:5432 with no auth)
+4. To seed tables and inital test customer rows: node db/seed.cjs
+5. To run migrations (adds columns/tables not covered by the seed script, e.g. the to-do list): npm run migrate up
+6. To start server: node server.cjs or nodemon server.cjs
+7. To start frontend dev environment: npm run dev
