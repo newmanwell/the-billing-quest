@@ -8,6 +8,7 @@ interface ActiveCustomer {
   description: string;
   date_onsite: string;
   date_leave_site: string;
+  wo_number?: string;
 }
 
 interface EditActiveCustomerProps {
@@ -22,6 +23,7 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
   const [description, setDescription] = useState(customer.description);
   const [dateOnsite, setDateOnsite] = useState(customer.date_onsite);
   const [dateLeaveSite, setDateLeaveSite] = useState(customer.date_leave_site);
+  const [woNumber, setWoNumber] = useState(customer.wo_number ?? '');
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -30,7 +32,7 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
       const res = await fetch(`/active-customers/${customer.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ customerName, location, description, dateOnsite, dateLeaveSite }),
+        body: JSON.stringify({ customerName, location, description, dateOnsite, dateLeaveSite, woNumber }),
       });
 
       if (!res.ok) {
@@ -70,6 +72,10 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
           <label>
             Date Leave Site
             <input className="edit-input" value={dateLeaveSite} onChange={(e) => setDateLeaveSite(e.target.value)} />
+          </label>
+          <label>
+            WO #
+            <input className="edit-input" value={woNumber} onChange={(e) => setWoNumber(e.target.value)} />
           </label>
           <div>
             <button type="submit">Save</button>

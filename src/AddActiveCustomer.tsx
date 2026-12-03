@@ -12,6 +12,7 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
   const [description, setDescription] = useState('');
   const [dateOnsite, setDateOnsite] = useState('');
   const [dateLeaveSite, setDateLeaveSite] = useState('');
+  const [woNumber, setWoNumber] = useState('');
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -20,7 +21,7 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
       const res = await fetch('/active-customers', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ customerName, location, description, dateOnsite, dateLeaveSite }),
+        body: JSON.stringify({ customerName, location, description, dateOnsite, dateLeaveSite, woNumber }),
       });
 
       if (!res.ok) {
@@ -60,6 +61,10 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
           <label>
             Date Leave Site
             <input value={dateLeaveSite} onChange={(e) => setDateLeaveSite(e.target.value)} />
+          </label>
+          <label>
+            WO #
+            <input value={woNumber} onChange={(e) => setWoNumber(e.target.value)} />
           </label>
           <div>
             <button type="submit">Add Customer</button>

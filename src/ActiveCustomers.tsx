@@ -10,6 +10,7 @@ interface ActiveCustomer {
   description: string;
   date_onsite: string;
   date_leave_site: string;
+  wo_number: string;
   total_todos: number;
   completed_todos: number;
 }
@@ -88,7 +89,7 @@ const ActiveCustomers = () => {
               <td>{customer.description}</td>
               <td>{customer.date_onsite}</td>
               <td>{customer.date_leave_site}</td>
-              <td></td>
+              <td>{customer.wo_number}</td>
               <td>{customer.completed_todos}/{customer.total_todos}</td>
               <td><button onClick={() => { setSelectedCustomer(customer); setShowMoveToBilled(true); }}>Billed</button>
                   <button onClick={() => { setSelectedCustomer(customer); setShowEdit(true); }}>Edit/Show To Do List</button>
