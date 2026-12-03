@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Agent skill/guidance docs (local reference only)
+.agents
