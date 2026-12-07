@@ -26,3 +26,6 @@ dist-ssr
 
 # Agent skill/guidance docs (local reference only)
 .agents
+
+# Claude Code local-only settings (personal overrides, not shared)
+.claude/settings.local.json
