@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 interface ActiveCustomer {
   id: number;
@@ -16,8 +16,13 @@ interface MoveToBilledProps {
 }
 
 const MoveToBilled = ({ customer, onClose, onMoved }: MoveToBilledProps) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [dateBilled, setDateBilled] = useState('');
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    dialogRef.current?.showModal();
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -33,7 +38,7 @@ const MoveToBilled = ({ customer, onClose, onMoved }: MoveToBilledProps) => {
       }
 
       onMoved();
-      onClose();
+      dialogRef.current?.close();
     } catch (err) {
       console.log(err);
       setError('Failed to move customer to billed');
@@ -41,22 +46,20 @@ const MoveToBilled = ({ customer, onClose, onMoved }: MoveToBilledProps) => {
   };
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
-        <h2>Move to billed</h2>
-        {error && <p>{error}</p>}
-        <form onSubmit={handleSubmit}>
-          <label>
-            Date Billed
-            <input className="edit-input" value={dateBilled} onChange={(e) => setDateBilled(e.target.value)} required />
-          </label>
-          <div>
-            <button type="submit">Submit</button>
-            <button type="button" onClick={onClose}>Cancel</button>
-          </div>
-        </form>
-      </div>
-    </div>
+    <dialog ref={dialogRef} closedby="any" aria-labelledby="move-to-billed-title" onClose={onClose}>
+      <h2 id="move-to-billed-title">Move to billed</h2>
+      {error && <p>{error}</p>}
+      <form onSubmit={handleSubmit}>
+        <label>
+          Date Billed
+          <input className="edit-input" value={dateBilled} onChange={(e) => setDateBilled(e.target.value)} required />
+        </label>
+        <div>
+          <button type="submit">Submit</button>
+          <button type="button" onClick={() => dialogRef.current?.close()}>Cancel</button>
+        </div>
+      </form>
+    </dialog>
   )
 }
 
