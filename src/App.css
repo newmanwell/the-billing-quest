@@ -41,6 +41,25 @@ h2 {
   border-radius: 8px;
 }
 
+dialog {
+  background: beige;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: none;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  /* MANDATORY: without this, scroll gestures over the backdrop chain to the page behind it */
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog:modal {
+  /* MANDATORY: without this, scrolling inside the dialog chains to the page behind it */
+  overscroll-behavior: contain;
+}
+
 button {
   padding: 6px 14px;
   margin: 3px;

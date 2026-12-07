@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import './App.css';
 
 interface AddActiveCustomerProps {
@@ -7,6 +7,7 @@ interface AddActiveCustomerProps {
 }
 
 const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [customerName, setCustomerName] = useState('');
   const [location, setLocation] = useState('');
   const [description, setDescription] = useState('');
@@ -14,6 +15,10 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
   const [dateLeaveSite, setDateLeaveSite] = useState('');
   const [woNumber, setWoNumber] = useState('');
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    dialogRef.current?.showModal();
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -29,7 +34,7 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
       }
 
       onCustomerAdded();
-      onClose();
+      dialogRef.current?.close();
     } catch (err) {
       console.log(err);
       setError('Failed to add customer');
@@ -37,42 +42,40 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
   };
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
-        <h2>Add New Customer</h2>
-        {error && <p>{error}</p>}
-        <form onSubmit={handleSubmit}>
-          <label>
-            Customer Name
-            <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} required />
-          </label>
-          <label>
-            Location
-            <input value={location} onChange={(e) => setLocation(e.target.value)} required />
-          </label>
-          <label>
-            Description
-            <input value={description} onChange={(e) => setDescription(e.target.value)} required />
-          </label>
-          <label>
-            Date Onsite
-            <input value={dateOnsite} onChange={(e) => setDateOnsite(e.target.value)} />
-          </label>
-          <label>
-            Date Leave Site
-            <input value={dateLeaveSite} onChange={(e) => setDateLeaveSite(e.target.value)} />
-          </label>
-          <label>
-            WO #
-            <input value={woNumber} onChange={(e) => setWoNumber(e.target.value)} />
-          </label>
-          <div>
-            <button type="submit">Add Customer</button>
-            <button type="button" onClick={onClose}>Cancel</button>
-          </div>
-        </form>
-      </div>
-    </div>
+    <dialog ref={dialogRef} closedby="any" aria-labelledby="add-customer-title" onClose={onClose}>
+      <h2 id="add-customer-title">Add New Customer</h2>
+      {error && <p>{error}</p>}
+      <form onSubmit={handleSubmit}>
+        <label>
+          Customer Name
+          <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} required />
+        </label>
+        <label>
+          Location
+          <input value={location} onChange={(e) => setLocation(e.target.value)} required />
+        </label>
+        <label>
+          Description
+          <input value={description} onChange={(e) => setDescription(e.target.value)} required />
+        </label>
+        <label>
+          Date Onsite
+          <input value={dateOnsite} onChange={(e) => setDateOnsite(e.target.value)} />
+        </label>
+        <label>
+          Date Leave Site
+          <input value={dateLeaveSite} onChange={(e) => setDateLeaveSite(e.target.value)} />
+        </label>
+        <label>
+          WO #
+          <input value={woNumber} onChange={(e) => setWoNumber(e.target.value)} />
+        </label>
+        <div>
+          <button type="submit">Add Customer</button>
+          <button type="button" onClick={() => dialogRef.current?.close()}>Cancel</button>
+        </div>
+      </form>
+    </dialog>
   );
 };
 
