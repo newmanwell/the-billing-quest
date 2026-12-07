@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import ActiveCustomerTodos from './ActiveCustomerTodos';
 
 interface ActiveCustomer {
@@ -18,6 +18,7 @@ interface EditActiveCustomerProps {
 }
 
 const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomerProps) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [customerName, setCustomerName] = useState(customer.customer_name);
   const [location, setLocation] = useState(customer.location);
   const [description, setDescription] = useState(customer.description);
@@ -25,6 +26,10 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
   const [dateLeaveSite, setDateLeaveSite] = useState(customer.date_leave_site);
   const [woNumber, setWoNumber] = useState(customer.wo_number ?? '');
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    dialogRef.current?.showModal();
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -40,7 +45,7 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
       }
 
       onUpdated();
-      onClose();
+      dialogRef.current?.close();
     } catch (err) {
       console.log(err);
       setError('Failed to update customer');
@@ -48,44 +53,42 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
   };
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
-        <h2>Edit Customer</h2>
-        {error && <p>{error}</p>}
-        <form onSubmit={handleSubmit}>
-          <label>
-            Customer Name
-            <input className="edit-input" value={customerName} onChange={(e) => setCustomerName(e.target.value)} required />
-          </label>
-          <label>
-            Location
-            <input className="edit-input" value={location} onChange={(e) => setLocation(e.target.value)} required />
-          </label>
-          <label>
-            Description
-            <input className="edit-input" value={description} onChange={(e) => setDescription(e.target.value)} required />
-          </label>
-          <label>
-            Date Onsite
-            <input className="edit-input" value={dateOnsite} onChange={(e) => setDateOnsite(e.target.value)} />
-          </label>
-          <label>
-            Date Leave Site
-            <input className="edit-input" value={dateLeaveSite} onChange={(e) => setDateLeaveSite(e.target.value)} />
-          </label>
-          <label>
-            WO #
-            <input className="edit-input" value={woNumber} onChange={(e) => setWoNumber(e.target.value)} />
-          </label>
-          <div>
-            <button type="submit">Save</button>
-            <button type="button" onClick={onClose}>Cancel</button>
-          </div>
-        </form>
-        <h3>To Do</h3>
-        <ActiveCustomerTodos activeCustomerId={customer.id} />
-      </div>
-    </div>
+    <dialog ref={dialogRef} closedby="any" aria-labelledby="edit-customer-title" onClose={onClose}>
+      <h2 id="edit-customer-title">Edit Customer</h2>
+      {error && <p>{error}</p>}
+      <form onSubmit={handleSubmit}>
+        <label>
+          Customer Name
+          <input className="edit-input" value={customerName} onChange={(e) => setCustomerName(e.target.value)} required />
+        </label>
+        <label>
+          Location
+          <input className="edit-input" value={location} onChange={(e) => setLocation(e.target.value)} required />
+        </label>
+        <label>
+          Description
+          <input className="edit-input" value={description} onChange={(e) => setDescription(e.target.value)} required />
+        </label>
+        <label>
+          Date Onsite
+          <input className="edit-input" value={dateOnsite} onChange={(e) => setDateOnsite(e.target.value)} />
+        </label>
+        <label>
+          Date Leave Site
+          <input className="edit-input" value={dateLeaveSite} onChange={(e) => setDateLeaveSite(e.target.value)} />
+        </label>
+        <label>
+          WO #
+          <input className="edit-input" value={woNumber} onChange={(e) => setWoNumber(e.target.value)} />
+        </label>
+        <div>
+          <button type="submit">Save</button>
+          <button type="button" onClick={() => dialogRef.current?.close()}>Cancel</button>
+        </div>
+      </form>
+      <h3>To Do</h3>
+      <ActiveCustomerTodos activeCustomerId={customer.id} />
+    </dialog>
   )
 }
 
