@@ -48,11 +48,11 @@ const MoveToBilled = ({ customer, onClose, onMoved }: MoveToBilledProps) => {
   return (
     <dialog ref={dialogRef} closedby="any" aria-labelledby="move-to-billed-title" onClose={onClose}>
       <h2 id="move-to-billed-title">Move to billed</h2>
-      {error && <p>{error}</p>}
+      {error && <p role="alert">{error}</p>}
       <form onSubmit={handleSubmit}>
         <label>
           Date Billed
-          <input className="edit-input" value={dateBilled} onChange={(e) => setDateBilled(e.target.value)} required />
+          <input className="edit-input" name="dateBilled" value={dateBilled} onChange={(e) => setDateBilled(e.target.value)} required />
         </label>
         <div>
           <button type="submit">Submit</button>

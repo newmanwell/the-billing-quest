@@ -90,13 +90,14 @@ const ActiveCustomerTodos = ({ activeCustomerId }: ActiveCustomerTodosProps) => 
 
   return (
     <div>
-      {error && <p>{error}</p>}
+      {error && <p role="alert">{error}</p>}
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
             <label>
               <input
                 type="checkbox"
+                name="completed"
                 checked={todo.completed}
                 onChange={() => handleToggleCompleted(todo)}
               />
@@ -110,6 +111,8 @@ const ActiveCustomerTodos = ({ activeCustomerId }: ActiveCustomerTodosProps) => 
       </ul>
       <form onSubmit={handleAddTodo}>
         <input
+          name="text"
+          aria-label="New to-do item"
           value={newTodoText}
           onChange={(e) => setNewTodoText(e.target.value)}
           placeholder="New to-do item"

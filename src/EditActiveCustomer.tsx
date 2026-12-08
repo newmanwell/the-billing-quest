@@ -55,31 +55,31 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
   return (
     <dialog ref={dialogRef} closedby="any" aria-labelledby="edit-customer-title" onClose={onClose}>
       <h2 id="edit-customer-title">Edit Customer</h2>
-      {error && <p>{error}</p>}
+      {error && <p role="alert">{error}</p>}
       <form onSubmit={handleSubmit}>
         <label>
           Customer Name
-          <input className="edit-input" value={customerName} onChange={(e) => setCustomerName(e.target.value)} required />
+          <input className="edit-input" name="customerName" value={customerName} onChange={(e) => setCustomerName(e.target.value)} required />
         </label>
         <label>
           Location
-          <input className="edit-input" value={location} onChange={(e) => setLocation(e.target.value)} required />
+          <input className="edit-input" name="location" value={location} onChange={(e) => setLocation(e.target.value)} required />
         </label>
         <label>
           Description
-          <input className="edit-input" value={description} onChange={(e) => setDescription(e.target.value)} required />
+          <input className="edit-input" name="description" value={description} onChange={(e) => setDescription(e.target.value)} required />
         </label>
         <label>
           Date Onsite
-          <input className="edit-input" value={dateOnsite} onChange={(e) => setDateOnsite(e.target.value)} />
+          <input className="edit-input" name="dateOnsite" value={dateOnsite} onChange={(e) => setDateOnsite(e.target.value)} />
         </label>
         <label>
           Date Leave Site
-          <input className="edit-input" value={dateLeaveSite} onChange={(e) => setDateLeaveSite(e.target.value)} />
+          <input className="edit-input" name="dateLeaveSite" value={dateLeaveSite} onChange={(e) => setDateLeaveSite(e.target.value)} />
         </label>
         <label>
           WO #
-          <input className="edit-input" value={woNumber} onChange={(e) => setWoNumber(e.target.value)} />
+          <input className="edit-input" name="woNumber" value={woNumber} onChange={(e) => setWoNumber(e.target.value)} />
         </label>
         <div>
           <button type="submit">Save</button>
