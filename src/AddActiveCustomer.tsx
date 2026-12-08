@@ -44,31 +44,31 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
   return (
     <dialog ref={dialogRef} closedby="any" aria-labelledby="add-customer-title" onClose={onClose}>
       <h2 id="add-customer-title">Add New Customer</h2>
-      {error && <p>{error}</p>}
+      {error && <p role="alert">{error}</p>}
       <form onSubmit={handleSubmit}>
         <label>
           Customer Name
-          <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} required />
+          <input name="customerName" value={customerName} onChange={(e) => setCustomerName(e.target.value)} required />
         </label>
         <label>
           Location
-          <input value={location} onChange={(e) => setLocation(e.target.value)} required />
+          <input name="location" value={location} onChange={(e) => setLocation(e.target.value)} required />
         </label>
         <label>
           Description
-          <input value={description} onChange={(e) => setDescription(e.target.value)} required />
+          <input name="description" value={description} onChange={(e) => setDescription(e.target.value)} required />
         </label>
         <label>
           Date Onsite
-          <input value={dateOnsite} onChange={(e) => setDateOnsite(e.target.value)} />
+          <input name="dateOnsite" value={dateOnsite} onChange={(e) => setDateOnsite(e.target.value)} />
         </label>
         <label>
           Date Leave Site
-          <input value={dateLeaveSite} onChange={(e) => setDateLeaveSite(e.target.value)} />
+          <input name="dateLeaveSite" value={dateLeaveSite} onChange={(e) => setDateLeaveSite(e.target.value)} />
         </label>
         <label>
           WO #
-          <input value={woNumber} onChange={(e) => setWoNumber(e.target.value)} />
+          <input name="woNumber" value={woNumber} onChange={(e) => setWoNumber(e.target.value)} />
         </label>
         <div>
           <button type="submit">Add Customer</button>
