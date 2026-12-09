@@ -138,6 +138,15 @@ form {
   flex-direction: column;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .edit-input {
   font-size: 16pt;
   margin-top: 7px;
