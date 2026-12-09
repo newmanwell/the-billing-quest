@@ -59,14 +59,20 @@ const ActiveCustomers = () => {
     <>
       <h2>Active Customers</h2>
       <button onClick={() => setShowAddCustomer(true)}>Add New Customer</button>
-      <form onSubmit={(e) => e.preventDefault()}>
-        <input
-          className="edit-input"
-          placeholder="Search Customers"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-      </form>
+      <search>
+        <form onSubmit={(e) => e.preventDefault()}>
+          <label htmlFor="customer-search" className="visually-hidden">Search Customers</label>
+          <input
+            id="customer-search"
+            name="q"
+            type="search"
+            className="edit-input"
+            placeholder="Search Customers"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </form>
+      </search>
       {showAddCustomer && (
         <AddActiveCustomer
           onClose={() => setShowAddCustomer(false)}

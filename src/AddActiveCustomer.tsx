@@ -48,27 +48,51 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
       <form onSubmit={handleSubmit}>
         <label>
           Customer Name
-          <input name="customerName" value={customerName} onChange={(e) => setCustomerName(e.target.value)} required />
+          <input 
+            name="customerName" 
+            value={customerName} 
+            onChange={(e) => setCustomerName(e.target.value)} 
+            required 
+            />
         </label>
         <label>
           Location
-          <input name="location" value={location} onChange={(e) => setLocation(e.target.value)} required />
+          <input 
+            name="location" value={location} 
+            onChange={(e) => setLocation(e.target.value)} 
+            required 
+            />
         </label>
         <label>
           Description
-          <input name="description" value={description} onChange={(e) => setDescription(e.target.value)} required />
+          <input 
+            name="description" 
+            value={description} 
+            onChange={(e) => setDescription(e.target.value)} 
+            required />
         </label>
         <label>
           Date Onsite
-          <input name="dateOnsite" value={dateOnsite} onChange={(e) => setDateOnsite(e.target.value)} />
+          <input 
+            name="dateOnsite" 
+            value={dateOnsite} 
+            onChange={(e) => setDateOnsite(e.target.value)} 
+            />
         </label>
         <label>
           Date Leave Site
-          <input name="dateLeaveSite" value={dateLeaveSite} onChange={(e) => setDateLeaveSite(e.target.value)} />
+          <input 
+            name="dateLeaveSite" 
+            value={dateLeaveSite} 
+            onChange={(e) => setDateLeaveSite(e.target.value)} 
+            />
         </label>
         <label>
           WO #
-          <input name="woNumber" value={woNumber} onChange={(e) => setWoNumber(e.target.value)} />
+          <input 
+            name="woNumber" value={woNumber} 
+            onChange={(e) => setWoNumber(e.target.value)} 
+            />
         </label>
         <div>
           <button type="submit">Add Customer</button>

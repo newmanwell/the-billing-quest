@@ -52,7 +52,12 @@ const MoveToBilled = ({ customer, onClose, onMoved }: MoveToBilledProps) => {
       <form onSubmit={handleSubmit}>
         <label>
           Date Billed
-          <input className="edit-input" name="dateBilled" value={dateBilled} onChange={(e) => setDateBilled(e.target.value)} required />
+          <input 
+            className="edit-input" 
+            name="dateBilled" value={dateBilled} 
+            onChange={(e) => setDateBilled(e.target.value)} 
+            required 
+            />
         </label>
         <div>
           <button type="submit">Submit</button>
