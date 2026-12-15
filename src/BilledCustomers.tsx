@@ -35,31 +35,33 @@ const BilledCustomers = () => {
 
   return (
     <>
-      <h2>Billed Customers</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Customer Name</th>
-            <th>Location</th>
-            <th>Description</th>
-            <th>Date Onsite</th>
-            <th>Date Leave Site</th>
-            <th>Date Billed</th>
-          </tr>
-        </thead>
-        <tbody>
-          {customers.map((customer) => (
-            <tr key={customer.id}>
-              <td>{customer.customer_name}</td>
-              <td>{customer.location}</td>
-              <td>{customer.description}</td>
-              <td>{customer.date_onsite}</td>
-              <td>{customer.date_leave_site}</td>
-              <td>{customer.date_billed}</td>
+      <h2 id="billed-customers-heading">Billed Customers</h2>
+      <div className="table-wrapper" tabIndex={0} role="region" aria-labelledby="billed-customers-heading">
+        <table className="billed-customers-table">
+          <thead>
+            <tr>
+              <th>Customer Name</th>
+              <th>Location</th>
+              <th>Description</th>
+              <th>Date Onsite</th>
+              <th>Date Leave Site</th>
+              <th>Date Billed</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {customers.map((customer) => (
+              <tr key={customer.id}>
+                <th scope="row">{customer.customer_name}</th>
+                <td>{customer.location}</td>
+                <td>{customer.description}</td>
+                <td>{customer.date_onsite}</td>
+                <td>{customer.date_leave_site}</td>
+                <td>{customer.date_billed}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }
