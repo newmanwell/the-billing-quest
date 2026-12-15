@@ -57,7 +57,7 @@ const ActiveCustomers = () => {
 
   return (
     <>
-      <h2>Active Customers</h2>
+      <h2 id="active-customers-heading">Active Customers</h2>
       <button onClick={() => setShowAddCustomer(true)}>Add New Customer</button>
       <search>
         <form onSubmit={(e) => e.preventDefault()}>
@@ -95,36 +95,38 @@ const ActiveCustomers = () => {
           />
         )
       }
-      <table>
-        <thead>
-          <tr>
-            <th>Customer Name</th>
-            <th>Location</th>
-            <th>Description</th>
-            <th>Date Onsite</th>
-            <th>Date Leave Site</th>
-            <th>WO #</th>
-            <th>To Do</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filteredCustomers.map((customer) => (
-            <tr key={customer.id}>
-              <td>{customer.customer_name}</td>
-              <td>{customer.location}</td>
-              <td>{customer.description}</td>
-              <td>{customer.date_onsite}</td>
-              <td>{customer.date_leave_site}</td>
-              <td>{customer.wo_number}</td>
-              <td>{customer.completed_todos}/{customer.total_todos}</td>
-              <td><button onClick={() => { setSelectedCustomer(customer); setShowMoveToBilled(true); }}>Billed</button>
-                  <button onClick={() => { setSelectedCustomer(customer); setShowEdit(true); }}>Edit/Show To Do List</button>
-              </td>
+      <div className="table-wrapper" tabIndex={0} role="region" aria-labelledby="active-customers-heading">
+        <table className="active-customers-table">
+          <thead>
+            <tr>
+              <th>Customer Name</th>
+              <th>Location</th>
+              <th>Description</th>
+              <th>Date Onsite</th>
+              <th>Date Leave Site</th>
+              <th>WO #</th>
+              <th>To Do</th>
+              <th>Action</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {filteredCustomers.map((customer) => (
+              <tr key={customer.id}>
+                <th scope="row">{customer.customer_name}</th>
+                <td>{customer.location}</td>
+                <td>{customer.description}</td>
+                <td>{customer.date_onsite}</td>
+                <td>{customer.date_leave_site}</td>
+                <td>{customer.wo_number}</td>
+                <td>{customer.completed_todos}/{customer.total_todos}</td>
+                <td><button onClick={() => { setSelectedCustomer(customer); setShowMoveToBilled(true); }}>Billed</button>
+                    <button onClick={() => { setSelectedCustomer(customer); setShowEdit(true); }}>Edit/Show To Do List</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }
