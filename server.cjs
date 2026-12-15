@@ -1,16 +1,66 @@
+require('dotenv').config();
 const express = require('express');
+const session = require('express-session');
 const client = require('./db/client.cjs');
+const { getLoginUrl, getTokenFromCode, requireAuth } = require('./auth.cjs');
 const { getActiveCustomers, postActiveCustomers, moveActiveCustomerToBilled, updateActiveCustomer } = require('./db/active-customers.cjs');
 const { getBilledCustomers } = require('./db/billed-customers.cjs');
 const { getTodosByActiveCustomerId, createTodo, updateTodoCompleted, deleteTodo } = require('./db/active-customer-todos.cjs');
 
 const app = express();
 
+// MANDATORY once deployed behind Azure's TLS-terminating proxy, so secure cookies and req.secure work
+app.set('trust proxy', 1);
+
 app.use(express.json());
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+  },
+}));
 
 app.get('/', (req, res, next) => {
   res.send('Billing Quest Server');
 })
+
+app.get('/auth/login', async (req, res, next) => {
+  try {
+    const url = await getLoginUrl();
+    res.redirect(url);
+  } catch (err) {
+    next(err);
+  }
+})
+
+app.get('/auth/redirect', async (req, res, next) => {
+  try {
+    const response = await getTokenFromCode(req.query.code);
+    req.session.user = { name: response.account.name, email: response.account.username };
+    res.redirect(process.env.FRONTEND_URL);
+  } catch (err) {
+    next(err);
+  }
+})
+
+app.post('/auth/logout', (req, res, next) => {
+  req.session.destroy((err) => {
+    if (err) {
+      return next(err);
+    }
+    res.status(204).send();
+  });
+})
+
+app.get('/auth/me', (req, res) => {
+  res.json({ user: req.session.user || null });
+})
+
+app.use(['/active-customers', '/billed-customers'], requireAuth);
 
 app.get('/active-customers', async (req, res, next) => {
   try {
