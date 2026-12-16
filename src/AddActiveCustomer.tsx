@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { apiFetch } from './api';
 import './App.css';
 
 interface AddActiveCustomerProps {
@@ -23,7 +24,7 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch('/active-customers', {
+      const res = await apiFetch('/active-customers', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ customerName, location, description, dateOnsite, dateLeaveSite, woNumber }),

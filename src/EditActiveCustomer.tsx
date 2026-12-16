@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { apiFetch } from './api';
 import ActiveCustomerTodos from './ActiveCustomerTodos';
 
 interface ActiveCustomer {
@@ -34,7 +35,7 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch(`/active-customers/${customer.id}`, {
+      const res = await apiFetch(`/active-customers/${customer.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ customerName, location, description, dateOnsite, dateLeaveSite, woNumber }),

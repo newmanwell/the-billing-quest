@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { apiFetch } from './api';
 import AddActiveCustomer from './AddActiveCustomer';
 import MoveToBilled from './MoveToBilled';
 import EditActiveCustomer from './EditActiveCustomer';
@@ -26,7 +27,7 @@ const ActiveCustomers = () => {
 
   const fetchActiveCustomers = async () => {
     try {
-      const res = await fetch('/active-customers');
+      const res = await apiFetch('/active-customers');
       const data = await res.json();
       setCustomers(data);
     } catch (err) {

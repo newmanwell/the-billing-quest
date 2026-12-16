@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { apiFetch } from './api';
 
 interface Todo {
   id: number;
@@ -18,7 +19,7 @@ const ActiveCustomerTodos = ({ activeCustomerId }: ActiveCustomerTodosProps) => 
 
   const fetchTodos = async () => {
     try {
-      const res = await fetch(`/active-customers/${activeCustomerId}/todos`);
+      const res = await apiFetch(`/active-customers/${activeCustomerId}/todos`);
       const data = await res.json();
       setTodos(data);
     } catch (err) {
@@ -34,7 +35,7 @@ const ActiveCustomerTodos = ({ activeCustomerId }: ActiveCustomerTodosProps) => 
   const handleAddTodo = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch(`/active-customers/${activeCustomerId}/todos`, {
+      const res = await apiFetch(`/active-customers/${activeCustomerId}/todos`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: newTodoText }),
@@ -54,7 +55,7 @@ const ActiveCustomerTodos = ({ activeCustomerId }: ActiveCustomerTodosProps) => 
 
   const handleToggleCompleted = async (todo: Todo) => {
     try {
-      const res = await fetch(`/active-customers/${activeCustomerId}/todos/${todo.id}`, {
+      const res = await apiFetch(`/active-customers/${activeCustomerId}/todos/${todo.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ completed: !todo.completed }),
@@ -73,7 +74,7 @@ const ActiveCustomerTodos = ({ activeCustomerId }: ActiveCustomerTodosProps) => 
 
   const handleDeleteTodo = async (todoId: number) => {
     try {
-      const res = await fetch(`/active-customers/${activeCustomerId}/todos/${todoId}`, {
+      const res = await apiFetch(`/active-customers/${activeCustomerId}/todos/${todoId}`, {
         method: 'DELETE',
       });
 
