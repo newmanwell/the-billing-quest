@@ -47,12 +47,15 @@ app.get('/auth/redirect', async (req, res, next) => {
   }
 })
 
-app.post('/auth/logout', (req, res, next) => {
+app.get('/auth/logout', (req, res, next) => {
   req.session.destroy((err) => {
     if (err) {
       return next(err);
     }
-    res.status(204).send();
+    // Also end the Microsoft session in the browser, or /auth/login will silently
+    // re-authenticate via SSO instead of showing a login prompt.
+    const logoutUrl = `https://login.microsoftonline.com/${process.env.AZURE_TENANT_ID}/oauth2/v2.0/logout?post_logout_redirect_uri=${encodeURIComponent(process.env.FRONTEND_URL)}`;
+    res.redirect(logoutUrl);
   });
 })
 

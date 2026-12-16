@@ -1,9 +1,45 @@
-import { Routes, Route, NavLink } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Routes, Route, NavLink, Navigate } from 'react-router-dom'
 import './App.css'
 import ActiveCustomers from './ActiveCustomers'
 import BilledCustomers from './BilledCustomers'
 
+interface User {
+  name: string;
+  email: string;
+}
+
 function App() {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const res = await fetch('/auth/me');
+        const data = await res.json();
+        if (data.user) {
+          setUser(data.user);
+          setLoading(false);
+        } else {
+          window.location.href = '/auth/login';
+        }
+      } catch (err) {
+        console.log(err);
+        window.location.href = '/auth/login';
+      }
+    };
+
+    checkAuth();
+  }, []);
+
+  const handleLogout = () => {
+    window.location.href = '/auth/logout';
+  };
+
+  if (loading || !user) {
+    return null;
+  }
 
   return (
     <>
@@ -13,8 +49,13 @@ function App() {
           <NavLink to='/activecustomers'>Active Customers</NavLink>
           <NavLink to='/billedcustomers'>Billed Customers</NavLink>
         </div>
+        <div className="user-info">
+          <span>{user.name}</span>
+          <button type="button" onClick={handleLogout}>Log Out</button>
+        </div>
       </header>
       <Routes>
+        <Route path="/" element={<Navigate to="/activecustomers" replace />} />
         <Route path="/activecustomers" element={<ActiveCustomers />} />
         <Route path="/billedcustomers" element={<BilledCustomers />} />
       </Routes>

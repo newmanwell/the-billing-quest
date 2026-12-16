@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { apiFetch } from './api';
 
 interface BilledCustomer {
   id: number;
@@ -17,7 +18,7 @@ const BilledCustomers = () => {
   useEffect(() => {
     const fetchBilledCustomers = async () => {
       try {
-        const res = await fetch('/billed-customers');
+        const res = await apiFetch('/billed-customers');
         const data = await res.json();
         setCustomers(data);
       } catch (err) {

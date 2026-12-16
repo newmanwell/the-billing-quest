@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { apiFetch } from './api';
 
 interface ActiveCustomer {
   id: number;
@@ -27,7 +28,7 @@ const MoveToBilled = ({ customer, onClose, onMoved }: MoveToBilledProps) => {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      const res = await fetch(`/active-customers/${customer.id}/move-to-billed`, {
+      const res = await apiFetch(`/active-customers/${customer.id}/move-to-billed`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ dateBilled }),

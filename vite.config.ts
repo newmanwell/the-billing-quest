@@ -9,6 +9,7 @@ export default defineConfig({
     proxy: {
       '/active-customers': 'http://localhost:3000',
       '/billed-customers': 'http://localhost:3000',
+      '/auth': 'http://localhost:3000',
     },
   },
 })
