@@ -1,4 +1,5 @@
 require('dotenv').config();
+const path = require('path');
 const express = require('express');
 const session = require('express-session');
 const client = require('./db/client.cjs');
@@ -24,9 +25,16 @@ app.use(session({
   },
 }));
 
-app.get('/', (req, res, next) => {
-  res.send('Billing Quest Server');
-})
+if (process.env.NODE_ENV === 'production') {
+  // Serves the built frontend. express.static handles '/' itself (falls
+  // back to dist/index.html), so this only needs the later catch-all for
+  // other SPA routes like /billedcustomers.
+  app.use(express.static(path.join(__dirname, 'dist')));
+} else {
+  app.get('/', (req, res, next) => {
+    res.send('Billing Quest Server');
+  })
+}
 
 app.get('/auth/login', async (req, res, next) => {
   try {
@@ -172,6 +180,14 @@ app.get('/billed-customers', async (req, res, next) => {
     next(err);
   }
 })
+
+if (process.env.NODE_ENV === 'production') {
+  // SPA fallback: any route not already matched above (e.g. /billedcustomers
+  // on a direct load/refresh) gets index.html so react-router can take over.
+  app.use((req, res) => {
+    res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+  });
+}
 
 app.use((req, res, next) => {
   res.status(404).send('Page Not Found');
