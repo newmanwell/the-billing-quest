@@ -48,7 +48,7 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
       {error && <p role="alert">{error}</p>}
       <form onSubmit={handleSubmit}>
         <label>
-          Customer Name
+          Customer Name*
           <input 
             name="customerName" 
             value={customerName} 
@@ -57,7 +57,7 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
             />
         </label>
         <label>
-          Location
+          Location*
           <input 
             name="location" value={location} 
             onChange={(e) => setLocation(e.target.value)} 
@@ -65,7 +65,7 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
             />
         </label>
         <label>
-          Description
+          Description*
           <input 
             name="description" 
             value={description} 
@@ -74,18 +74,20 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
         </label>
         <label>
           Date Onsite
-          <input 
-            name="dateOnsite" 
-            value={dateOnsite} 
-            onChange={(e) => setDateOnsite(e.target.value)} 
+          <input
+            type="date"
+            name="dateOnsite"
+            value={dateOnsite}
+            onChange={(e) => setDateOnsite(e.target.value)}
             />
         </label>
         <label>
           Date Leave Site
-          <input 
-            name="dateLeaveSite" 
-            value={dateLeaveSite} 
-            onChange={(e) => setDateLeaveSite(e.target.value)} 
+          <input
+            type="date"
+            name="dateLeaveSite"
+            value={dateLeaveSite}
+            onChange={(e) => setDateLeaveSite(e.target.value)}
             />
         </label>
         <label>
@@ -100,6 +102,7 @@ const AddActiveCustomer = ({ onClose, onCustomerAdded }: AddActiveCustomerProps)
           <button type="button" onClick={() => dialogRef.current?.close()}>Cancel</button>
         </div>
       </form>
+      <p>* required field</p>
     </dialog>
   );
 };

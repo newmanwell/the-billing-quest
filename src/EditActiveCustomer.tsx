@@ -67,7 +67,7 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
             required />
         </label>
         <label>
-          Location
+          Location*
           <input 
             className="edit-input" name="location" 
             value={location} onChange={(e) => setLocation(e.target.value)} 
@@ -75,7 +75,7 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
             />
         </label>
         <label>
-          Description
+          Description*
           <input 
             className="edit-input" 
             name="description" value={description} 
@@ -85,19 +85,21 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
         </label>
         <label>
           Date Onsite
-          <input 
-            className="edit-input" 
-            name="dateOnsite" value={dateOnsite} 
-            onChange={(e) => setDateOnsite(e.target.value)} 
+          <input
+            className="edit-input"
+            type="date"
+            name="dateOnsite" value={dateOnsite}
+            onChange={(e) => setDateOnsite(e.target.value)}
             />
         </label>
         <label>
           Date Leave Site
-          <input 
-            className="edit-input" 
-            name="dateLeaveSite" 
-            value={dateLeaveSite} 
-            onChange={(e) => setDateLeaveSite(e.target.value)} 
+          <input
+            className="edit-input"
+            type="date"
+            name="dateLeaveSite"
+            value={dateLeaveSite}
+            onChange={(e) => setDateLeaveSite(e.target.value)}
             />
         </label>
         <label>
@@ -113,6 +115,7 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
           <button type="button" onClick={() => dialogRef.current?.close()}>Cancel</button>
         </div>
       </form>
+      <p>* required field</p>
       <h3>To Do</h3>
       <ActiveCustomerTodos activeCustomerId={customer.id} />
     </dialog>
