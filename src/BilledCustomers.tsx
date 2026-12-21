@@ -43,6 +43,7 @@ const BilledCustomers = () => {
         {showNotes && selectedCustomer && (
         <CustomerNotes
           customer={selectedCustomer}
+          notesPath={`/billed-customers/${selectedCustomer.id}/notes`}
           onClose={() => { setShowNotes(false)}}
         />
       )}

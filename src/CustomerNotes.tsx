@@ -15,9 +15,10 @@ interface Note {
 
 interface CustomerNotesProps {
   customer: ActiveCustomer;
+  notesPath: string;
   onClose: () => void;
 }
-const CustomerNotes = ({ customer, onClose } : CustomerNotesProps) => {
+const CustomerNotes = ({ customer, notesPath, onClose } : CustomerNotesProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [ notes, setNotes ] = useState<Note[]>([]);
   const [ newNoteText, setNewNoteText ] = useState('');
@@ -25,7 +26,7 @@ const CustomerNotes = ({ customer, onClose } : CustomerNotesProps) => {
 
   const fetchNotes = async () => {
     try {
-      const res = await apiFetch(`/active-customers/${customer.id}/notes`);
+      const res = await apiFetch(notesPath);
       const data = await res.json();
       setNotes(data);
     } catch(err) {
@@ -41,7 +42,7 @@ const CustomerNotes = ({ customer, onClose } : CustomerNotesProps) => {
   const handleAddNote = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      const res = await apiFetch(`/active-customers/${customer.id}/notes`, {
+      const res = await apiFetch(notesPath, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: newNoteText }),
