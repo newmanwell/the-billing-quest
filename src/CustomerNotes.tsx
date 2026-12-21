@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { apiFetch } from './api';
 
 interface ActiveCustomer {
@@ -20,6 +20,7 @@ interface CustomerNotesProps {
 const CustomerNotes = ({ customer, onClose } : CustomerNotesProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [ notes, setNotes ] = useState<Note[]>([]);
+  const [ newNoteText, setNewNoteText ] = useState('');
   const [ error, setError ] = useState<string | null>(null);
 
   const fetchNotes = async () => {
@@ -37,6 +38,27 @@ const CustomerNotes = ({ customer, onClose } : CustomerNotesProps) => {
     fetchNotes();
   }, []);
 
+  const handleAddNote = async (e: FormEvent) => {
+    e.preventDefault();
+    try {
+      const res = await apiFetch(`/active-customers/${customer.id}/notes`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: newNoteText }),
+      });
+
+      if (!res.ok) {
+        throw new Error('Request failed');
+      }
+
+      setNewNoteText('');
+      fetchNotes();
+    } catch (err) {
+      console.log(err);
+      setError('Failed to add note');
+    }
+  };
+
   useEffect(() => {
     dialogRef.current?.showModal();
   }, []);
@@ -50,9 +72,15 @@ const CustomerNotes = ({ customer, onClose } : CustomerNotesProps) => {
       <dialog ref={dialogRef} closedby="any" aria-labelledby="customer-notes-title" onClose={onClose}>
         <h1 id="customer-notes-title">{ customer.customer_name } Notes</h1>
         {error && <p role="alert">{error}</p>}
-          <form>
-          <textarea></textarea>
-          <button>Submit</button>
+          <form onSubmit={handleAddNote}>
+          <textarea
+            name="text"
+            aria-label="New note"
+            value={newNoteText}
+            onChange={(e) => setNewNoteText(e.target.value)}
+            required
+          ></textarea>
+          <button type="submit">Submit</button>
           <button type="button" onClick={() => dialogRef.current?.close()}>Cancel</button>
         </form>
         <ul>
