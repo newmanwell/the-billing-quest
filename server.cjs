@@ -5,7 +5,7 @@ const session = require('express-session');
 const client = require('./db/client.cjs');
 const { getLoginUrl, getTokenFromCode, requireAuth } = require('./auth.cjs');
 const { getActiveCustomers, postActiveCustomers, moveActiveCustomerToBilled, updateActiveCustomer } = require('./db/active-customers.cjs');
-const { getBilledCustomers } = require('./db/billed-customers.cjs');
+const { getBilledCustomers, getBilledCustomerById } = require('./db/billed-customers.cjs');
 const { getTodosByActiveCustomerId, createTodo, updateTodoCompleted, deleteTodo } = require('./db/active-customer-todos.cjs');
 const { getNotesByActiveCustomerId, createNote } = require('./db/active-customer-notes.cjs');
 
@@ -201,6 +201,38 @@ app.get('/billed-customers', async (req, res, next) => {
     const customers = await getBilledCustomers();
     res.json(customers);
   } catch (err) {
+    next(err);
+  }
+})
+
+// Retrieve notes for a billed customer (notes live in active_customer_notes,
+// keyed by the customer's original active_customer_id)
+app.get('/billed-customers/:id/notes', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const billedCustomer = await getBilledCustomerById(id);
+    if (!billedCustomer) {
+      return res.status(404).send('Billed customer not found');
+    }
+    const notes = await getNotesByActiveCustomerId(billedCustomer.active_customer_id);
+    res.json(notes);
+  } catch(err) {
+    next(err);
+  }
+})
+
+// Add a new note to a billed customer
+app.post('/billed-customers/:id/notes', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { text } = req.body;
+    const billedCustomer = await getBilledCustomerById(id);
+    if (!billedCustomer) {
+      return res.status(404).send('Billed customer not found');
+    }
+    const note = await createNote(billedCustomer.active_customer_id, text);
+    res.status(201).json(note);
+  } catch(err) {
     next(err);
   }
 })
