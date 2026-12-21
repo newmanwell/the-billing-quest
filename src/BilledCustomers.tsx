@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from './api';
+import CustomerNotes from './CustomerNotes';
 
 interface BilledCustomer {
   id: number;
@@ -13,6 +14,8 @@ interface BilledCustomer {
 
 const BilledCustomers = () => {
   const [customers, setCustomers] = useState<BilledCustomer[]>([]);
+  const [showNotes, setShowNotes] = useState(false);
+  const [selectedCustomer, setSelectedCustomer] = useState<BilledCustomer | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -37,6 +40,12 @@ const BilledCustomers = () => {
   return (
     <>
       <h2 id="billed-customers-heading">Billed Customers</h2>
+        {showNotes && selectedCustomer && (
+        <CustomerNotes
+          customer={selectedCustomer}
+          onClose={() => { setShowNotes(false)}}
+        />
+      )}
       <div className="table-wrapper" tabIndex={0} role="region" aria-labelledby="billed-customers-heading">
         <table className="billed-customers-table">
           <thead>
@@ -47,6 +56,7 @@ const BilledCustomers = () => {
               <th>Date Onsite</th>
               <th>Date Leave Site</th>
               <th>Date Billed</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody>
@@ -58,6 +68,9 @@ const BilledCustomers = () => {
                 <td>{customer.date_onsite}</td>
                 <td>{customer.date_leave_site}</td>
                 <td>{customer.date_billed}</td>
+                <td>
+                  <button onClick={() => { setSelectedCustomer(customer); setShowNotes(true); }}>Notes</button>
+                </td>
               </tr>
             ))}
           </tbody>
