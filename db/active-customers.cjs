@@ -54,10 +54,10 @@ const moveActiveCustomerToBilled = async(id, dateBilled) => {
     }
 
     const result = await client.query(`
-        INSERT INTO billed_customers (customer_name, location, description, date_onsite, date_leave_site, date_billed)
-        VALUES ($1, $2, $3, $4, $5, $6)
+        INSERT INTO billed_customers (customer_name, location, description, date_onsite, date_leave_site, date_billed, active_customer_id)
+        VALUES ($1, $2, $3, $4, $5, $6, $7)
         RETURNING *
-      `, [customer.customer_name, customer.location, customer.description, customer.date_onsite, customer.date_leave_site, dateBilled]);
+      `, [customer.customer_name, customer.location, customer.description, customer.date_onsite, customer.date_leave_site, dateBilled, customer.id]);
 
     await client.query('DELETE FROM active_customers WHERE id = $1', [id]);
 

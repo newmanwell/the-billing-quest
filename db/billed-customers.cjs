@@ -20,4 +20,14 @@ const getBilledCustomers = async() => {
   }
 }
 
-module.exports = { createBilledCustomers, getBilledCustomers }
+const getBilledCustomerById = async(id) => {
+  try {
+    const result = await client.query('SELECT * FROM billed_customers WHERE id = $1', [id]);
+    return result.rows[0];
+  } catch(err) {
+    console.log(err);
+    throw err;
+  }
+}
+
+module.exports = { createBilledCustomers, getBilledCustomers, getBilledCustomerById }
