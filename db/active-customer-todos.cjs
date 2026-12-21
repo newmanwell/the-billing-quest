@@ -9,6 +9,7 @@ const getTodosByActiveCustomerId = async(activeCustomerId) => {
     return result.rows;
   } catch(err) {
     console.log(err);
+    throw err;
   }
 }
 
@@ -22,6 +23,7 @@ const createTodo = async(activeCustomerId, text) => {
     return result.rows[0];
   } catch(err) {
     console.log(err);
+    throw err;
   }
 }
 
@@ -36,6 +38,7 @@ const updateTodoCompleted = async(id, completed) => {
     return result.rows[0];
   } catch(err) {
     console.log(err);
+    throw err;
   }
 }
 
@@ -48,6 +51,7 @@ const deleteTodo = async(id) => {
     return result.rows[0];
   } catch(err) {
     console.log(err);
+    throw err;
   }
 }
 

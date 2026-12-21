@@ -7,6 +7,7 @@ const { getLoginUrl, getTokenFromCode, requireAuth } = require('./auth.cjs');
 const { getActiveCustomers, postActiveCustomers, moveActiveCustomerToBilled, updateActiveCustomer } = require('./db/active-customers.cjs');
 const { getBilledCustomers } = require('./db/billed-customers.cjs');
 const { getTodosByActiveCustomerId, createTodo, updateTodoCompleted, deleteTodo } = require('./db/active-customer-todos.cjs');
+const { getNotesByActiveCustomerId, createNote } = require('./db/active-customer-notes.cjs');
 
 const app = express();
 
@@ -168,6 +169,29 @@ app.delete('/active-customers/:id/todos/:todoId', async (req, res, next) => {
     }
     res.status(204).send();
   } catch (err) {
+    next(err);
+  }
+})
+
+// Retrieve notes for a customer
+app.get('/active-customers/:id/notes', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const notes = await getNotesByActiveCustomerId(id);
+    res.json(notes);
+  } catch(err) {
+    next(err);
+  }
+})
+
+// Add new note to a customer
+app.post('/active-customers/:id/notes',  async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { text } = req.body;
+    const note = await createNote(id, text);
+    res.status(201).json(note);
+  } catch(err) {
     next(err);
   }
 })
