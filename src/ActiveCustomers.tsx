@@ -3,6 +3,7 @@ import { apiFetch } from './api';
 import AddActiveCustomer from './AddActiveCustomer';
 import MoveToBilled from './MoveToBilled';
 import EditActiveCustomer from './EditActiveCustomer';
+import CustomerNotes from './CustomerNotes';
 
 interface ActiveCustomer {
   id: number;
@@ -22,6 +23,7 @@ const ActiveCustomers = () => {
   const [showAddCustomer, setShowAddCustomer] = useState(false);
   const [showMoveToBilled, setShowMoveToBilled] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
+  const [showNotes, setShowNotes] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState<ActiveCustomer | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -87,15 +89,19 @@ const ActiveCustomers = () => {
           onMoved={fetchActiveCustomers}
         />
       )}
-      {
-        showEdit && selectedCustomer && (
+      {showEdit && selectedCustomer && (
           <EditActiveCustomer
             customer={selectedCustomer}
             onClose={() => { setShowEdit(false); fetchActiveCustomers(); }}
             onUpdated={fetchActiveCustomers}
           />
-        )
-      }
+        )}
+      {showNotes && selectedCustomer && (
+        <CustomerNotes
+          customer={selectedCustomer}
+          onClose={() => { setShowNotes(false)}}
+        />
+      )}
       <div className="table-wrapper" tabIndex={0} role="region" aria-labelledby="active-customers-heading">
         <table className="active-customers-table">
           <thead>
@@ -120,8 +126,10 @@ const ActiveCustomers = () => {
                 <td>{customer.date_leave_site}</td>
                 <td>{customer.wo_number}</td>
                 <td>{customer.completed_todos}/{customer.total_todos}</td>
-                <td><button onClick={() => { setSelectedCustomer(customer); setShowMoveToBilled(true); }}>Billed</button>
+                <td>
+                    <button onClick={() => { setSelectedCustomer(customer); setShowMoveToBilled(true); }}>Billed</button>
                     <button onClick={() => { setSelectedCustomer(customer); setShowEdit(true); }}>Edit/Show To Do List</button>
+                    <button onClick={() => { setSelectedCustomer(customer); setShowNotes(true); }}>Notes</button>
                 </td>
               </tr>
             ))}
