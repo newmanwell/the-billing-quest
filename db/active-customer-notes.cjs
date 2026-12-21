@@ -9,6 +9,7 @@ const getNotesByActiveCustomerId = async(activeCustomerId) => {
     return result.rows;
   } catch(err) {
     console.log(err);
+    throw err;
   }
 }
 
@@ -22,6 +23,7 @@ const createNote = async(activeCustomerId, text) => {
     return result.rows[0];
   } catch(err) {
     console.log(err);
+    throw err;
   }
 }
 
