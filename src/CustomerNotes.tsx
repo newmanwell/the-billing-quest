@@ -70,25 +70,27 @@ const CustomerNotes = ({ customer, notesPath, onClose } : CustomerNotesProps) =>
 
   return (
     <>
-      <dialog ref={dialogRef} closedby="any" aria-labelledby="customer-notes-title" onClose={onClose}>
+      <dialog ref={dialogRef} className="customer-notes-dialog" closedby="any" aria-labelledby="customer-notes-title" onClose={onClose}>
         <h1 id="customer-notes-title">{ customer.customer_name } Notes</h1>
         {error && <p role="alert">{error}</p>}
           <form onSubmit={handleAddNote}>
           <textarea
             name="text"
             aria-label="New note"
+            placeholder="Add New Note"
+            rows={4}
             value={newNoteText}
             onChange={(e) => setNewNoteText(e.target.value)}
             required
           ></textarea>
           <button type="submit">Submit</button>
-          <button type="button" onClick={() => dialogRef.current?.close()}>Cancel</button>
+          <button type="button" onClick={() => dialogRef.current?.close()}>Cancel/Close</button>
         </form>
-        <ul>
+        <ul className="notes-list">
           {notes.map((note) => (
             <li key={note.id}>
               <p>{note.text}</p>
-              <p>{new Date(note.created_at).toLocaleString()}</p>
+              <p className="notes-list-timestamp">{new Date(note.created_at).toLocaleString()}</p>
             </li>
           ))}
         </ul>
