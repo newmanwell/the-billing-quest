@@ -22,4 +22,5 @@ COPY db ./db
 COPY migrations ./migrations
 
 EXPOSE 3000
-CMD ["node", "server.cjs"]
+# Run pending migrations, then start the server, every time the container boots
+CMD ["sh", "-c", "npm run migrate -- up && node server.cjs"]
