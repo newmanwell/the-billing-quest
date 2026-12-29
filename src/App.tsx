@@ -55,7 +55,7 @@ function App() {
           <span>Menu</span>
         </button>
         <div id="header-menu" popover="auto" className="header-menu">
-          <div>
+          <div className="nav-links">
             <NavLink to='/activecustomers'>Active Customers</NavLink>
             <NavLink to='/billedcustomers'>Billed Customers</NavLink>
           </div>
