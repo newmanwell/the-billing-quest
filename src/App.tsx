@@ -45,13 +45,24 @@ function App() {
     <>
       <header>
         <h1>The Billing <span className='the-Q'>Q</span>uest</h1>
-        <div>
-          <NavLink to='/activecustomers'>Active Customers</NavLink>
-          <NavLink to='/billedcustomers'>Billed Customers</NavLink>
-        </div>
-        <div className="user-info">
-          <span>{user.name}</span>
-          <button type="button" onClick={handleLogout}>Log Out</button>
+        <button
+          type="button"
+          className="menu-button"
+          popoverTarget="header-menu"
+          popoverTargetAction="toggle"
+          aria-controls="header-menu"
+        >
+          <span>Menu</span>
+        </button>
+        <div id="header-menu" popover="auto" className="header-menu">
+          <div className="nav-links">
+            <NavLink to='/activecustomers'>Active Customers</NavLink>
+            <NavLink to='/billedcustomers'>Billed Customers</NavLink>
+          </div>
+          <div className="user-info">
+            <span>{user.name}</span>
+            <button type="button" onClick={handleLogout}>Log Out</button>
+          </div>
         </div>
       </header>
       <Routes>
