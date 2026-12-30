@@ -10,6 +10,9 @@ interface ActiveCustomer {
   date_onsite: string;
   date_leave_site: string;
   wo_number?: string;
+  contact_name: string;
+  contact_email: string;
+  contact_phone: string;
 }
 
 interface EditActiveCustomerProps {
@@ -20,17 +23,27 @@ interface EditActiveCustomerProps {
 
 const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomerProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const contactEmailRef = useRef<HTMLInputElement>(null);
   const [customerName, setCustomerName] = useState(customer.customer_name);
   const [location, setLocation] = useState(customer.location);
   const [description, setDescription] = useState(customer.description);
   const [dateOnsite, setDateOnsite] = useState(customer.date_onsite);
   const [dateLeaveSite, setDateLeaveSite] = useState(customer.date_leave_site);
   const [woNumber, setWoNumber] = useState(customer.wo_number ?? '');
+  const [contactName, setContactName] = useState(customer.contact_name);
+  const [contactEmail, setContactEmail] = useState(customer.contact_email);
+  const [contactPhone, setContactPhone] = useState(customer.contact_phone);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     dialogRef.current?.showModal();
   }, []);
+
+  useEffect(() => {
+    contactEmailRef.current?.setCustomValidity(
+      !contactEmail && !contactPhone ? 'Enter an email address or phone number.' : ''
+    );
+  }, [contactEmail, contactPhone]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -38,7 +51,7 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
       const res = await apiFetch(`/active-customers/${customer.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ customerName, location, description, dateOnsite, dateLeaveSite, woNumber }),
+        body: JSON.stringify({ customerName, location, description, dateOnsite, dateLeaveSite, woNumber, contactName, contactEmail, contactPhone }),
       });
 
       if (!res.ok) {
@@ -106,8 +119,40 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
           WO #
           <input 
             className="edit-input" 
-            name="woNumber" value={woNumber} 
+            name="woNumber" 
+            value={woNumber} 
             onChange={(e) => setWoNumber(e.target.value)} 
+            />
+        </label>
+        <label>
+          Contact Name*
+          <input
+            className="edit-input"
+            name="contactName" 
+            value={contactName}
+            onChange={(e) => setContactName(e.target.value)}
+            required
+            />
+        </label>
+        <label>
+          Contact Email**
+          <input
+            className="edit-input"
+            ref={contactEmailRef}
+            type="email"
+            name="contactEmail" 
+            value={contactEmail}
+            onChange={(e) => setContactEmail(e.target.value)}
+            />
+        </label>
+        <label>
+          Contact Phone**
+          <input
+            className="edit-input"
+            type="tel"
+            name="contactPhone" 
+            value={contactPhone}
+            onChange={(e) => setContactPhone(e.target.value)}
             />
         </label>
         <div>
@@ -116,6 +161,7 @@ const EditActiveCustomer = ({ customer, onClose, onUpdated }: EditActiveCustomer
         </div>
       </form>
       <p>* required field</p>
+      <p>** at least one of these must be filled out</p>
       <h3>To Do</h3>
       <ActiveCustomerTodos activeCustomerId={customer.id} />
     </dialog>
