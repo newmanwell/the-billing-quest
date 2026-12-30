@@ -11,13 +11,13 @@ const client = require("./client.cjs");
 //   }
 // }
 
-const postActiveCustomers = async(customerName, location, description, dateOnsite, dateLeaveSite, woNumber) => {
+const postActiveCustomers = async(customerName, location, description, dateOnsite, dateLeaveSite, woNumber, contactName, contactEmail, contactPhone) => {
   try {
     const result = await client.query(`
-        INSERT INTO active_customers (customer_name, location, description, date_onsite, date_leave_site, wo_number)
-        VALUES ($1, $2, $3, $4, $5, $6)
+        INSERT INTO active_customers (customer_name, location, description, date_onsite, date_leave_site, wo_number, contact_name, contact_email, contact_phone)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
         RETURNING *
-      `, [customerName, location, description, dateOnsite, dateLeaveSite, woNumber]);
+      `, [customerName, location, description, dateOnsite, dateLeaveSite, woNumber, contactName, contactEmail, contactPhone]);
     return result.rows[0];
   } catch(err) {
     console.log(err);
@@ -54,10 +54,10 @@ const moveActiveCustomerToBilled = async(id, dateBilled) => {
     }
 
     const result = await client.query(`
-        INSERT INTO billed_customers (customer_name, location, description, date_onsite, date_leave_site, date_billed, active_customer_id)
-        VALUES ($1, $2, $3, $4, $5, $6, $7)
+        INSERT INTO billed_customers (customer_name, location, description, date_onsite, date_leave_site, date_billed, active_customer_id, contact_name, contact_email, contact_phone)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
         RETURNING *
-      `, [customer.customer_name, customer.location, customer.description, customer.date_onsite, customer.date_leave_site, dateBilled, customer.id]);
+      `, [customer.customer_name, customer.location, customer.description, customer.date_onsite, customer.date_leave_site, dateBilled, customer.id, customer.contact_name, customer.contact_email, customer.contact_phone]);
 
     await client.query('DELETE FROM active_customers WHERE id = $1', [id]);
 
@@ -69,14 +69,14 @@ const moveActiveCustomerToBilled = async(id, dateBilled) => {
   }
 }
 
-const updateActiveCustomer = async(id, customerName, location, description, dateOnsite, dateLeaveSite, woNumber) => {
+const updateActiveCustomer = async(id, customerName, location, description, dateOnsite, dateLeaveSite, woNumber, contactName, contactEmail, contactPhone) => {
   try {
     const result = await client.query(`
         UPDATE active_customers
-        SET customer_name = $1, location = $2, description = $3, date_onsite = $4, date_leave_site = $5, wo_number = $6
-        WHERE id = $7
+        SET customer_name = $1, location = $2, description = $3, date_onsite = $4, date_leave_site = $5, wo_number = $6, contact_name = $7, contact_email = $8, contact_phone = $9
+        WHERE id = $10
         RETURNING *
-      `, [customerName, location, description, dateOnsite, dateLeaveSite, woNumber, id]);
+      `, [customerName, location, description, dateOnsite, dateLeaveSite, woNumber, contactName, contactEmail, contactPhone, id]);
     return result.rows[0];
   } catch(err) {
     console.log(err);
