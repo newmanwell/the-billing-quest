@@ -272,13 +272,16 @@ form {
     margin-inline-end: 0.5ch;
   }
 
-  .active-customers-table td:nth-child(2)::before { content: "Location: "; }
-  .active-customers-table td:nth-child(3)::before { content: "Description: "; }
-  .active-customers-table td:nth-child(4)::before { content: "Date Onsite: "; }
-  .active-customers-table td:nth-child(5)::before { content: "Date Leave Site: "; }
-  .active-customers-table td:nth-child(6)::before { content: "WO #: "; }
-  .active-customers-table td:nth-child(7)::before { content: "To Do: "; }
-  .active-customers-table td:nth-child(8)::before { content: "Action: "; }
+  .active-customers-table td:nth-child(2)::before { content: "Contact Name: "; }
+  .active-customers-table td:nth-child(3)::before { content: "Contact Email: "; }
+  .active-customers-table td:nth-child(4)::before { content: "Contact Phone: "; }
+  .active-customers-table td:nth-child(5)::before { content: "Location: "; }
+  .active-customers-table td:nth-child(6)::before { content: "Description: "; }
+  .active-customers-table td:nth-child(7)::before { content: "Date Onsite: "; }
+  .active-customers-table td:nth-child(8)::before { content: "Date Leave Site: "; }
+  .active-customers-table td:nth-child(9)::before { content: "WO #: "; }
+  .active-customers-table td:nth-child(10)::before { content: "To Do: "; }
+  .active-customers-table td:nth-child(11)::before { content: "Action: "; }
 }
 
 @container (width < 600px) {
@@ -315,11 +318,14 @@ form {
     margin-inline-end: 0.5ch;
   }
 
-  .billed-customers-table td:nth-child(2)::before { content: "Location: "; }
-  .billed-customers-table td:nth-child(3)::before { content: "Description: "; }
-  .billed-customers-table td:nth-child(4)::before { content: "Date Onsite: "; }
-  .billed-customers-table td:nth-child(5)::before { content: "Date Leave Site: "; }
-  .billed-customers-table td:nth-child(6)::before { content: "Date Billed: "; }
+  .billed-customers-table td:nth-child(2)::before { content: "Contact Name: "; }
+  .billed-customers-table td:nth-child(3)::before { content: "Contact Email: "; }
+  .billed-customers-table td:nth-child(4)::before { content: "Contact Phone: "; }
+  .billed-customers-table td:nth-child(5)::before { content: "Location: "; }
+  .billed-customers-table td:nth-child(6)::before { content: "Description: "; }
+  .billed-customers-table td:nth-child(7)::before { content: "Date Onsite: "; }
+  .billed-customers-table td:nth-child(8)::before { content: "Date Leave Site: "; }
+  .billed-customers-table td:nth-child(9)::before { content: "Date Billed: "; }
 }
 
 .notes-list {

@@ -13,6 +13,9 @@ interface ActiveCustomer {
   date_onsite: string;
   date_leave_site: string;
   wo_number: string;
+  contact_name: string;
+  contact_email: string;
+  contact_phone: string;
   total_todos: number;
   completed_todos: number;
 }
@@ -55,6 +58,9 @@ const ActiveCustomers = () => {
       customer.wo_number,
       customer.date_onsite,
       customer.date_leave_site,
+      customer.contact_name,
+      customer.contact_email,
+      customer.contact_phone,
     ].some((field) => field?.toLowerCase().includes(term))
   );
 
@@ -108,6 +114,9 @@ const ActiveCustomers = () => {
           <thead>
             <tr>
               <th>Customer Name</th>
+              <th>Contact Name</th>
+              <th>Contact Email</th>
+              <th>Contact Phone</th>
               <th>Location</th>
               <th>Description</th>
               <th>Date Onsite</th>
@@ -121,6 +130,9 @@ const ActiveCustomers = () => {
             {filteredCustomers.map((customer) => (
               <tr key={customer.id}>
                 <th scope="row">{customer.customer_name}</th>
+                <td>{customer.contact_name}</td>
+                <td>{customer.contact_email}</td>
+                <td>{customer.contact_phone}</td>
                 <td>{customer.location}</td>
                 <td>{customer.description}</td>
                 <td>{customer.date_onsite}</td>
